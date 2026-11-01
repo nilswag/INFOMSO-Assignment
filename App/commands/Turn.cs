@@ -1,13 +1,8 @@
 namespace App.commands;
 
-public class Turn : Command
+public class Turn(Direction direction) : Command
 {
-    public Direction Direction { get; private set; }
-
-    public Turn(Direction direction)
-    {
-        Direction = direction;
-    }
+    public Direction Direction { get; } = direction;
     
     public override string ToString()
     {

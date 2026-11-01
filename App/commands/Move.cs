@@ -1,13 +1,8 @@
 namespace App.commands;
 
-public class Move : Command
+public class Move(int steps) : Command
 {
-    public int Steps { get; private set; }
-
-    public Move(int steps)
-    {
-        Steps = steps;
-    }
+    public int Steps { get; } = steps;
     
     public override string ToString()
     {

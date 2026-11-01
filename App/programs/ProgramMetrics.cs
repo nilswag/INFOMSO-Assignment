@@ -4,9 +4,9 @@ namespace App.programs;
 
 public class ProgramMetrics(IEnumerable<Command> commands)
 {
-    public int NrCommands { get; private set; } = CalculateCommands(commands);
-    public int MaxNesting { get; private set; } = CalculateNesting(commands);
-    public int NrRepeats { get; private set; } = CalculateRepeats(commands);
+    public int NrCommands { get; } = CalculateCommands(commands);
+    public int MaxNesting { get; } = CalculateNesting(commands);
+    public int NrRepeats { get; } = CalculateRepeats(commands);
 
     private static int CalculateCommands(IEnumerable<Command> commands)
     {

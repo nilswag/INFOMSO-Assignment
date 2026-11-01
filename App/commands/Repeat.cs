@@ -1,13 +1,8 @@
 namespace App.commands;
 
-public class Repeat : CommandBody
+public class Repeat(int nrRepeats) : CommandBody
 {
-    public int NrRepeats { get; private set; }
-    
-    public Repeat(int nrRepeats)
-    {
-        NrRepeats = nrRepeats;
-    }
+    public int NrRepeats { get; } = nrRepeats;
     
     public override string ToString()
     {

@@ -2,7 +2,7 @@ using App.commands;
 
 namespace App.programs;
 
-public class ProgramFactory
+public static class ProgramFactory
 {
     public static BasicProgram CreateBasic()
     {
