@@ -2,18 +2,11 @@ using App.commands;
 
 namespace App.programs;
 
-public class ProgramMetrics
+public class ProgramMetrics(IEnumerable<Command> commands)
 {
-    public int NrCommands { get; private set; }
-    public int MaxNesting { get; private set; }
-    public int NrRepeats { get; private set; }
-
-    public ProgramMetrics(IEnumerable<Command> commands)
-    {
-        NrCommands = CalculateCommands(commands);
-        MaxNesting = CalculateNesting(commands);
-        NrRepeats = CalculateRepeats(commands);
-    }
+    public int NrCommands { get; private set; } = CalculateCommands(commands);
+    public int MaxNesting { get; private set; } = CalculateNesting(commands);
+    public int NrRepeats { get; private set; } = CalculateRepeats(commands);
 
     private static int CalculateCommands(IEnumerable<Command> commands)
     {
@@ -45,7 +38,7 @@ public class ProgramMetrics
 
     private static int CalculateRepeats(IEnumerable<Command> commands)
     {
-        int count = 0;
+        var count = 0;
 
         foreach (var command in commands)
         {
@@ -57,5 +50,4 @@ public class ProgramMetrics
         
         return count;
     }
-    
 }

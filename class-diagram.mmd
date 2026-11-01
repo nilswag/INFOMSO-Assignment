@@ -31,6 +31,7 @@ classDiagram
         + NrCommands: int
         + MaxNesting: int
         + NrRepeats: int
+        - CalculateCommands(IEnumerable~Command~ commands)$ int
         - CalculateNesting(IEnumerable~Command~ commands)$ int
         - CalculateRepeats(IEnumerable~Command~ commands)$ int
     }
