@@ -28,5 +28,4 @@ public class Player
         X += xa * steps;
         Y += ya * steps;
     }
-    
 }
