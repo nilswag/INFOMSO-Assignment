@@ -4,6 +4,6 @@ class App
 {
     static void Main(string[] args)
     {
-        new Cli().Start();
+        Console.Out.WriteLine("Hello World!");
     }
 }
