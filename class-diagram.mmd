@@ -1,6 +1,8 @@
 ---
 config:
   theme: redux-color
+  class:
+    hideEmptyMembersBox: true
 ---
 classDiagram
     class ProgramFactory {
@@ -15,7 +17,7 @@ classDiagram
         # Commands: LinkedList~Command~
         # AvailableCommands: List~Type~
         # Player: Player
-        + Run()* void
+        + Run() void
         + AddCommand(Command command) void
         + ImportCommands(LinkedList~Command~ commands) void
         + GetMetrics() ProgramMetrics
