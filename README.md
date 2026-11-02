@@ -124,8 +124,8 @@ classDiagram
         + Right: Condition
     }
 
-    class IsObstacle
-    class IsEmpty
+    class OnObstacle
+    class OnEmpty
 
     class GameState
 
@@ -142,8 +142,8 @@ classDiagram
     RepeatUntil --> Condition
     And --|> Condition
     Or --|> Condition
-    IsObstacle --|> Condition
-    IsEmpty --|> Condition
+    OnObstacle --|> Condition
+    OnEmpty --|> Condition
     And o-- Condition
     Or o-- Condition
     Condition ..> GameState

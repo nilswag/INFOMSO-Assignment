@@ -11,4 +11,9 @@ public class Or(Condition left, Condition right) : Condition
     {
         return Left.Evaluate(gameState) || Right.Evaluate(gameState);
     }
+
+    public override string ToString()
+    {
+        return $"{Left.ToString()} or {Right.ToString()}";
+    }
 }

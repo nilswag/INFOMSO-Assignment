@@ -12,4 +12,9 @@ public class RepeatUntil(Condition condition) : CommandBody
         while (Condition.Evaluate(gameState))
             ExecuteBody(gameState, programType);
     }
+
+    public override string ToString()
+    {
+        return $"RepeatUntil {Condition.ToString()}";
+    }
 }

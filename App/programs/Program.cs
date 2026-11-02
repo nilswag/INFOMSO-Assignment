@@ -3,11 +3,11 @@ using App.game;
 
 namespace App.programs;
 
-public abstract class Program
+public abstract class Program(GameState gameState)
 {
     protected LinkedList<Command> Commands = new();
     protected List<Type> AvailableCommands = [];
-    protected GameState GameState = new();
+    protected GameState GameState = gameState;
 
     public virtual void Run()
     {

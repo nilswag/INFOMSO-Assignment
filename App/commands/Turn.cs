@@ -6,11 +6,6 @@ public class Turn(Direction direction) : Command
 {
     public Direction Direction { get; } = direction;
     
-    public override string ToString()
-    {
-        return $"Turn {Direction.ToString().ToLower()}";
-    }
-
     public override void Execute(GameState gameState, Type programType)
     {
         var player = gameState.Player;
@@ -22,5 +17,10 @@ public class Turn(Direction direction) : Command
             index = 3;
 
         player.Facing = arr[index];
+    }
+
+    public override string ToString()
+    {
+        return $"Turn {Direction.ToString().ToLower()}";
     }
 }
