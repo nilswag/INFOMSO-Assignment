@@ -1,4 +1,5 @@
 using System.Reflection.Metadata.Ecma335;
+using App.game;
 using App.programs;
 
 namespace App.commands;
@@ -19,9 +20,9 @@ public abstract class CommandBody : Command
         _body.AddLast(command);
     }
 
-    protected void ExecuteBody(Player player, Type programType)
+    protected void ExecuteBody(GameState gameState, Type programType)
     {
         foreach (var cmd in _body)
-            cmd.Execute(player, programType);
+            cmd.Execute(gameState, programType);
     }
 }

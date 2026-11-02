@@ -26,7 +26,7 @@ classDiagram
         <<Abstract>>
         # Commands: LinkedList~Command~
         # AvailableCommands: List~Type~
-        # Game: Game
+        # GameState: GameState
         + Run() void
         + AddCommand(Command command) void
         + ImportCommands(LinkedList~Command~ commands) void
@@ -47,7 +47,7 @@ classDiagram
     }
 
     class Command
-    class Game
+    class GameState
 
     ProgramFactory ..> BasicProgram
     ProgramFactory ..> AdvancedProgram
@@ -59,7 +59,7 @@ classDiagram
 
     Program ..> ProgramMetrics
     Program o-- Command
-    Program o-- Game
+    Program o-- GameState
 ```
 
 ### Commands
@@ -79,13 +79,13 @@ classDiagram
 
     class Command {
         <<Abstract>>
-        + Execute(Game game, Type programType)* void   
+        + Execute(GameState gameState, Type programType)* void   
     }
 
     class CommandBody {
         <<Abstract>>
         + Body: LinkedList~Command~
-        # ExecuteBody(Game game, Type programType) void
+        # ExecuteBody(GameState gameState, Type programType) void
         + AddChild(Command command, Type programType) void
     }
 
@@ -111,14 +111,27 @@ classDiagram
 
     class Condition {
         <<Abstract>>
-        + Evaluate(Game game)* bool
+        + Evaluate(GameState gameState)* bool
     }
 
-    class Game
+    class And {
+        + Left: Condition
+        + Right: Condition
+    }
+
+    class Or {
+        + Left: Condition
+        + Right: Condition
+    }
+
+    class IsObstacle
+    class IsEmpty
+
+    class GameState
 
     CommandBody --|> Command
-    CommandBody ..> Game
-    Command ..> Game
+    CommandBody ..> GameState
+    Command ..> GameState
 
     Move --|> Command
     Turn --|> Command
@@ -127,7 +140,13 @@ classDiagram
     RepeatUntil --|> CommandBody
 
     RepeatUntil --> Condition
-    Condition ..> Game
+    And --|> Condition
+    Or --|> Condition
+    IsObstacle --|> Condition
+    IsEmpty --|> Condition
+    And o-- Condition
+    Or o-- Condition
+    Condition ..> GameState
 ```
 
 ### Model
@@ -163,16 +182,16 @@ classDiagram
     class Level {
         + Width: int
         + Height: int
-        + Grid: TileType[,]
+        - _grid: TileType[,]
     }
 
-    class Game {
+    class GameState {
         + Player: Player
         + Level: Level
     }
 
     Player --> Facing
-    Game *-- Player
-    Game *-- Level
+    GameState *-- Player
+    GameState *-- Level
     Level --> TileType
 ```

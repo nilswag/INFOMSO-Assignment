@@ -1,3 +1,5 @@
+using App.game;
+
 namespace App.commands;
 
 public class Move(int steps) : Command
@@ -9,8 +11,8 @@ public class Move(int steps) : Command
         return $"Move {Steps}";
     }
 
-    public override void Execute(Player player, Type programType)
+    public override void Execute(GameState gameState, Type programType)
     {
-        player.Move(Steps);
+        gameState.Player.Move(Steps);
     }
 }

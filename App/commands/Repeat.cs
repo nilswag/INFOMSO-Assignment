@@ -1,3 +1,5 @@
+using App.game;
+
 namespace App.commands;
 
 public class Repeat(int nrRepeats) : CommandBody
@@ -9,9 +11,9 @@ public class Repeat(int nrRepeats) : CommandBody
         return $"Repeat {NrRepeats} times";
     }
 
-    public override void Execute(Player player, Type programType)
+    public override void Execute(GameState gameState, Type programType)
     {
         for (var i = 0; i < NrRepeats; i++)
-            ExecuteBody(player, programType);
+            ExecuteBody(gameState, programType);
     }
 }

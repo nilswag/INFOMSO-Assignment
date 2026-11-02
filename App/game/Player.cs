@@ -1,4 +1,4 @@
-namespace App;
+namespace App.game;
 
 public class Player
 {

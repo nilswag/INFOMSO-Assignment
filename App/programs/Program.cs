@@ -1,4 +1,5 @@
 using App.commands;
+using App.game;
 
 namespace App.programs;
 
@@ -6,12 +7,12 @@ public abstract class Program
 {
     protected LinkedList<Command> Commands = new();
     protected List<Type> AvailableCommands = [];
-    public Player Player { get; private set; } = new();
+    protected GameState GameState = new();
 
     public virtual void Run()
     {
         foreach (var cmd in Commands)
-            cmd.Execute(Player, cmd.GetType());
+            cmd.Execute(GameState, cmd.GetType());
     }
 
     public void AddCommand(Command command)
