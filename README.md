@@ -48,6 +48,7 @@ classDiagram
 
     class Command
     class GameState
+    class IProgramIO { <<Interface>> }
 
     ProgramFactory ..> BasicProgram
     ProgramFactory ..> AdvancedProgram
@@ -58,6 +59,7 @@ classDiagram
     ExpertProgram --|> Program
 
     Program ..> ProgramMetrics
+    Program ..> IProgramIO
     Program o-- Command
     Program o-- GameState
 ```
@@ -156,6 +158,7 @@ config:
   theme: redux-color
   class:
     hideEmptyMembersBox: true
+id: 408148b1-427a-4635-8d70-05085f3523d7
 ---
 classDiagram
     class Facing {
@@ -196,13 +199,14 @@ classDiagram
     Level --> TileType
 ```
 
-### Parsers
+### IO
 ```mermaid
 ---
 config:
   theme: redux-color
   class:
     hideEmptyMembersBox: true
+id: b1bc181c-b2d7-43bf-b25c-d3e172f0130c
 ---
 classDiagram
     class IProgramIO {
