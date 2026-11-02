@@ -149,7 +149,7 @@ classDiagram
     Condition ..> GameState
 ```
 
-### Model
+### Game
 ```mermaid
 ---
 config:
