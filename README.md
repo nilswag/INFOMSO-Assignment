@@ -195,3 +195,26 @@ classDiagram
     GameState *-- Level
     Level --> TileType
 ```
+
+### Parsers
+```mermaid
+---
+config:
+  theme: redux-color
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    class IProgramIO {
+        <<Interface>>
+        + Parse(string path) LinkedList~Command~
+        + Export(LinkedList~Command~ commands) void
+    }
+
+    class TextFileIO
+
+    class Command
+
+    TextFileIO ..|> IProgramIO
+    IProgramIO ..> Command
+```
