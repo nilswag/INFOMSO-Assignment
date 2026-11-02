@@ -1,10 +1,11 @@
+using System.Reflection.Metadata.Ecma335;
 using App.programs;
 
 namespace App.commands;
 
 public abstract class CommandBody : Command
 {
-    private readonly LinkedList<Command> _body = new();
+    private LinkedList<Command> _body = new();
     public IEnumerable<Command> Body { get => _body; }
 
     public void AddChild(Command command, Type programType)

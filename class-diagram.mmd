@@ -1,6 +1,8 @@
 ---
 config:
   theme: redux-color
+  class:
+    hideEmptyMembersBox: true
 ---
 classDiagram
     class ProgramFactory {
@@ -15,7 +17,7 @@ classDiagram
         # Commands: LinkedList~Command~
         # AvailableCommands: List~Type~
         # Player: Player
-        + Run()* void
+        + Run() void
         + AddCommand(Command command) void
         + ImportCommands(LinkedList~Command~ commands) void
         + GetMetrics() ProgramMetrics
@@ -31,6 +33,7 @@ classDiagram
         + NrCommands: int
         + MaxNesting: int
         + NrRepeats: int
+        - CalculateCommands(IEnumerable~Command~ commands)$ int
         - CalculateNesting(IEnumerable~Command~ commands)$ int
         - CalculateRepeats(IEnumerable~Command~ commands)$ int
     }
@@ -87,7 +90,6 @@ classDiagram
     ProgramFactory ..> BasicProgram
     ProgramFactory ..> AdvancedProgram
     ProgramFactory ..> ExpertProgram
-
 
     BasicProgram --|> Program
     AdvancedProgram --|> Program
