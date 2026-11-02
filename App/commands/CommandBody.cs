@@ -12,10 +12,7 @@ public abstract class CommandBody : Command
     public void AddChild(Command command, Type programType)
     {
         if (command is CommandBody && programType != typeof(ExpertProgram))
-        {
-            Console.Error.WriteLine("Nested commands that have bodies are only allowed in expert programs.");
-            return;
-        } // perhaps throw exception
+            throw new Exception("Nested commands that have bodies are only allowed in expert programs.");
         
         _body.AddLast(command);
     }

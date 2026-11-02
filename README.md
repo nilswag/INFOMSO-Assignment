@@ -182,7 +182,7 @@ classDiagram
     class Level {
         + Width: int
         + Height: int
-        - _grid: TileType[,]
+        + Grid: TileType[,]
     }
 
     class GameState {

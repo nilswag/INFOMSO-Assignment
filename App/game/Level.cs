@@ -10,4 +10,9 @@ public class Level
     {
         _grid = new TileType[Width, Height];
     }
+
+    public TileType this[int x, int y]
+    {
+        get => _grid[x, y];
+    }
 }
