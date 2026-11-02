@@ -1,0 +1,64 @@
+---
+config:
+  theme: redux-color
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    class Direction {
+        <<Enumeration>>
+        + Left
+        + Right
+    }
+
+    class Command {
+        <<Abstract>>
+        + Execute(Game game, Type programType)* void   
+    }
+
+    class CommandBody {
+        <<Abstract>>
+        + Body: LinkedList~Command~
+        # ExecuteBody(Game game, Type programType) void
+        + AddChild(Command command, Type programType) void
+    }
+
+    class Move {
+        + Steps: int
+        + Move(int steps)
+    }
+
+    class Turn {
+        + Direction: Direction
+        + Turn(Direction direction)
+    }
+
+    class Repeat {
+        + NrRepeats: int
+        + Repeat(int nrRepeats)
+    }
+
+    class RepeatUntil {
+        + Condition: Condition
+        + RepeatUntil(Condition condition)
+    }
+
+    class Condition {
+        <<Abstract>>
+        + Evaluate(Game game)* bool
+    }
+
+    class Game
+
+    CommandBody --|> Command
+    CommandBody ..> Game
+    Command ..> Game
+
+    Move --|> Command
+    Turn --|> Command
+    Turn --> Direction
+    Repeat --|> CommandBody
+    RepeatUntil --|> CommandBody
+
+    RepeatUntil --> Condition
+    Condition ..> Game
