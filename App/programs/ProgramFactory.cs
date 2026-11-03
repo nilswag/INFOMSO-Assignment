@@ -6,16 +6,16 @@ public static class ProgramFactory
 {
     public static BasicProgram CreateBasic()
     {
-        return new BasicProgram();
+        return new BasicProgram(new());
     }
 
     public static AdvancedProgram CreateAdvanced()
     {
-        return new AdvancedProgram();
+        return new AdvancedProgram(new());
     }
     
     public static ExpertProgram CreateExpert()
     {
-        return new ExpertProgram();
+        return new ExpertProgram(new());
     }
 }
