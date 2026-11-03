@@ -126,8 +126,11 @@ classDiagram
         + Right: Condition
     }
 
-    class OnObstacle
-    class OnEmpty
+    class Not {
+        + Condition: Condition
+    }
+
+    class ObstacleAhead
 
     class GameState
 
@@ -144,8 +147,8 @@ classDiagram
     RepeatUntil --> Condition
     And --|> Condition
     Or --|> Condition
-    OnObstacle --|> Condition
-    OnEmpty --|> Condition
+    ObstacleAhead --|> Condition
+    Not --|> Condition
     And o-- Condition
     Or o-- Condition
     Condition ..> GameState
