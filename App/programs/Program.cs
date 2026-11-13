@@ -9,7 +9,7 @@ public abstract class Program(GameState gameState)
 {
     protected LinkedList<Command> Commands = new();
     protected List<Type> AvailableCommands = [];
-    protected GameState GameState = gameState;
+    public GameState GameState { get; } = gameState;
 
     public abstract void LoadProgram(string path);
     public abstract void Run();

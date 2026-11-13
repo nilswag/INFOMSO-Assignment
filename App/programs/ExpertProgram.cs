@@ -18,7 +18,10 @@ public class ExpertProgram : Program
     public override void Run()
     {
         foreach (var cmd in Commands)
+        {
+            GameState.Trace.Add(cmd.ToString());
             cmd.Execute(GameState, typeof(ExpertProgram));
+        }
     }
 
     public override void LoadProgram(string path)

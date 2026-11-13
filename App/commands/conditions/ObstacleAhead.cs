@@ -19,13 +19,13 @@ public class ObstacleAhead : Condition, IBuildable<ObstacleAhead>
         switch (player.Facing)
         {
             case Facing.North:
-                ya = 1;
+                ya = -1;
                 break;
             case Facing.East:
                 xa = 1;
                 break;
             case Facing.South:
-                ya = -1;
+                ya = 1;
                 break;
             case Facing.West:
                 xa = -1;

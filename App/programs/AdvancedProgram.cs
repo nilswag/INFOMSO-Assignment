@@ -18,7 +18,10 @@ public class AdvancedProgram : Program
     public override void Run()
     {
         foreach (var cmd in Commands)
+        {
+            GameState.Trace.Add(cmd.ToString());
             cmd.Execute(GameState, typeof(AdvancedProgram));
+        }
     }
 
     public override void LoadProgram(string path)
