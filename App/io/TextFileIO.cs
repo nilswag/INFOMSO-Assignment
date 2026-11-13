@@ -16,7 +16,7 @@ public class TextFileParser : IProgramIO
         return ParseCommands(lines, ref index);
     }
 
-    private LinkedList<Command> ParseCommands(string[] lines, ref int index, bool isNested = false)
+    private static LinkedList<Command> ParseCommands(string[] lines, ref int index, bool isNested = false)
     {
         var commands = new LinkedList<Command>();
 
@@ -35,10 +35,10 @@ public class TextFileParser : IProgramIO
             if (words[0].Equals("end", StringComparison.OrdinalIgnoreCase)) // handle nested code
             {
                 if (!isNested)
-                    throw new Exception($"Unexpected end at line {line}.");
+                    throw new Exception($"Unexpected end at line {line}");
 
                 if (words.Length != 1)
-                    throw new Exception($"Incorrect parameters at line {line}.");
+                    throw new Exception($"Incorrect parameters at line {line}");
 
                 index++;
                 return commands;
@@ -56,7 +56,9 @@ public class TextFileParser : IProgramIO
         {
             "move" => ParseMove(words[1..], index),
 
-            _ => throw new Exception($"Unknown command at line {index + 1}.")
+            "repeat" => ParseRepeat(words[1..], lines, ref index),
+
+            _ => throw new Exception($"Unknown command at line {index + 1}")
         };
     }
 
@@ -70,6 +72,25 @@ public class TextFileParser : IProgramIO
             throw new Exception($"Could not parse steps {args[0]} at line {line}");
 
         return new Move(steps);
+    }
+
+    private static Repeat ParseRepeat(string[] args, string[] lines, ref int index)
+    {
+        int line = index + 1;
+        
+        if (args.Length != 1)
+            throw new Exception($"Incorrect parameters at line {line}");
+
+        if (!Int32.TryParse(args[0], out int nrRepeats))
+            throw new Exception($"Could not parse steps {args[0]} at line {line}");
+
+        if (nrRepeats < 0)
+            throw new Exception($"Invalid parameter {nrRepeats} at line {line}");
+
+        return new Repeat(nrRepeats)
+        {
+            Body = ParseCommands(lines, ref index, true)
+        };
     }
 
     public void Export(LinkedList<Command> commands)

@@ -6,20 +6,19 @@ namespace App.commands;
 
 public abstract class CommandBody : Command
 {
-    private LinkedList<Command> _body = new();
-    public IEnumerable<Command> Body { get => _body; }
+    public LinkedList<Command> Body = new();
 
     public void AddChild(Command command, Type programType)
     {
         if (command is CommandBody && programType != typeof(ExpertProgram))
             throw new Exception("Nested commands that have bodies are only allowed in expert programs.");
         
-        _body.AddLast(command);
+        Body.AddLast(command);
     }
 
     protected void ExecuteBody(GameState gameState, Type programType)
     {
-        foreach (var cmd in _body)
+        foreach (var cmd in Body)
             cmd.Execute(gameState, programType);
     }
 }
