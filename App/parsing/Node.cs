@@ -6,7 +6,7 @@ public record Node(string Name, string[] Args, List<Node> Children)
         new(name, args, []);
 
     public static Node Branch(string name, params Node[] children) =>
-        new(name, [], [.. children]); // case for conditions
+        new(name, [], [.. children]);
 
     public void ExpectArgs(int count)
     {

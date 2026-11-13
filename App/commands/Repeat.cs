@@ -1,10 +1,22 @@
 using App.game;
+using App.parsing;
 
 namespace App.commands;
 
-public class Repeat(int nrRepeats) : CommandBody
+public class Repeat(int nrRepeats) : CommandBody, IBuildable<Repeat>
 {
     public int NrRepeats { get; } = nrRepeats;
+
+    public static Repeat FromNode(Node node)
+    {
+        node.ExpectArgs(0);
+        var repeat = new Repeat(node.IntArg(0));
+
+        foreach (var child in node.Children)
+            repeat.AddChild(CommandFactory.Build(child));
+
+        return ;
+    }
 
     public override void Execute(GameState gameState, Type programType)
     {

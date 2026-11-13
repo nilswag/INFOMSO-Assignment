@@ -9,7 +9,9 @@ public class Move(int steps) : Command, IBuildable<Move>
 
     public static Move FromNode(Node node)
     {
-        throw new NotImplementedException();
+        node.ExpectArgs(1);
+        node.ExpectChildren(0);
+        return new(node.IntArg(0));
     }
 
     public override void Execute(GameState gameState, Type programType)
