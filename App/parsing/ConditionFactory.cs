@@ -9,7 +9,8 @@ public static class ConditionFactory
         ["and"] = And.FromNode,
         ["not"] = Not.FromNode,
         ["obstacleahead"] = ObstacleAhead.FromNode,
-        ["or"] = Or.FromNode
+        ["or"] = Or.FromNode,
+        ["facing"] = IsFacing.FromNode
     };
 
     public static Condition Build(Node node) => _factory.Build(node);

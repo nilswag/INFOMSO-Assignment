@@ -11,7 +11,7 @@ public class Turn(Direction direction) : Command, IBuildable<Turn>
     {
         node.ExpectArgs(1);
 
-        return node.Args[0].ToLowerInvariant() switch
+        return node.Args[0].ToLower() switch
         {
             "left" => new Turn(Direction.Left),
             "right" => new Turn(Direction.Right),
