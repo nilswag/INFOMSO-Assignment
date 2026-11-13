@@ -5,14 +5,12 @@ namespace App.parsing;
 
 public static class CommandFactory
 {
-    private static readonly NodeFactory<Command> Factory = new("command")
+    private static readonly NodeFactory<Command> _factory = new("command")
     {
         ["move"] = Move.FromNode
-    }
+    };
 
-    public static Command Build(Node node) => 
-        _builders.TryGetValue(node.Name, out var build) 
-        ? build(node) : throw new Exception($"Unknown command '{node.Name}'");
+    public static Command Build(Node node) => _factory.Build(node);
 
     public static LinkedList<Command> BuildAll(IEnumerable<Node> nodes)
     {

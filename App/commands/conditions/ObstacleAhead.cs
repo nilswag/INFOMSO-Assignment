@@ -1,9 +1,17 @@
 using App.game;
+using App.parsing;
 
 namespace App.commands.conditions;
 
-public class ObstacleAhead : Condition
+public class ObstacleAhead : Condition, IBuildable<ObstacleAhead>
 {
+    public static ObstacleAhead FromNode(Node node)
+    {
+        node.ExpectArgs(0);
+        node.ExpectChildren(0);
+        return new();
+    }
+
     public override bool Evaluate(GameState gameState)
     {
         var player = gameState.Player;

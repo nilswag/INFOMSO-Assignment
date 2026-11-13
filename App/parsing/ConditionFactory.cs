@@ -4,8 +4,13 @@ namespace App.parsing;
 
 public static class ConditionFactory
 {
-    public static Condition Parse(string[] tokens)
+    private static readonly NodeFactory<Condition> _factory = new("condition")
     {
-        
-    }
+        ["and"] = And.FromNode,
+        ["not"] = Not.FromNode,
+        ["obstacleahead"] = ObstacleAhead.FromNode,
+        ["or"] = Or.FromNode
+    };
+
+    public static Condition Build(Node node) => _factory.Build(node);
 }
