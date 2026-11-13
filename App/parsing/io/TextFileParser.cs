@@ -10,17 +10,17 @@ public class TextFileParser : IProgramIO
 
     private static bool IsBlock(string name) => BlockNames.Contains(name);
 
-    public List<Node> Read(string path)
+    public List<Node> Read(Type programType, string path)
     {
         if (!File.Exists(path))
             throw new Exception($"File {path} does not exist");
         
         string[] lines = File.ReadAllLines(path);
         int index = 0;
-        return ReadBlock(lines, ref index, false);
+        return ReadBlock(programType, lines, ref index, false);
     }
 
-    private static List<Node> ReadBlock(string[] lines, ref int index, bool isNested)
+    private static List<Node> ReadBlock(Type programType, string[] lines, ref int index, bool isNested)
     {
         var nodes = new List<Node>();
 
@@ -41,10 +41,10 @@ public class TextFileParser : IProgramIO
             }
 
             var children = IsBlock(tokens[0])
-                ? ReadBlock(lines, ref index, true)
+                ? ReadBlock(programType, lines, ref index, true)
                 : [];
 
-            nodes.Add(new Node(tokens[0].ToLower(), tokens[1..], children));
+            nodes.Add(new Node(programType, tokens[0].ToLower(), tokens[1..], children));
         }
 
         if (isNested)
@@ -53,7 +53,7 @@ public class TextFileParser : IProgramIO
         return nodes;
     }
 
-    public void Write(string path, List<Node> nodes)
+    public void Write(Type programType, string path, List<Node> nodes)
     {
         
     }

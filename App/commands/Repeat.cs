@@ -13,9 +13,9 @@ public class Repeat(int nrRepeats) : CommandBody, IBuildable<Repeat>
         var repeat = new Repeat(node.IntArg(0));
 
         foreach (var child in node.Children)
-            repeat.AddChild(CommandFactory.Build(child));
+            repeat.AddChild(CommandFactory.Build(child), node.ProgramType);
 
-        return ;
+        return repeat;
     }
 
     public override void Execute(GameState gameState, Type programType)

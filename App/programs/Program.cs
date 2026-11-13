@@ -1,5 +1,7 @@
 using App.commands;
 using App.game;
+using App.parsing;
+using App.parsing.io;
 
 namespace App.programs;
 
@@ -9,11 +11,8 @@ public abstract class Program(GameState gameState)
     protected List<Type> AvailableCommands = [];
     protected GameState GameState = gameState;
 
-    public virtual void Run()
-    {
-        foreach (var cmd in Commands)
-            cmd.Execute(GameState, cmd.GetType());
-    }
+    public abstract void LoadProgram(string path);
+    public abstract void Run();
 
     public void AddCommand(Command command)
     {

@@ -4,6 +4,6 @@ namespace App.parsing.io;
 
 public interface IProgramIO
 {
-    List<Node> Read(string path);
-    void Write(string path, List<Node> nodes);
+    List<Node> Read(Type programType, string path);
+    void Write(Type programType, string path, List<Node> nodes);
 }
