@@ -9,7 +9,7 @@ public class Repeat(int nrRepeats) : CommandBody, IBuildable<Repeat>
 
     public static Repeat FromNode(Node node)
     {
-        node.ExpectArgs(0);
+        node.ExpectArgs(1);
         var repeat = new Repeat(node.IntArg(0));
 
         foreach (var child in node.Children)

@@ -12,6 +12,7 @@ public class AdvancedProgram : Program
         AvailableCommands.Add(typeof(Move));
         AvailableCommands.Add(typeof(Turn));
         AvailableCommands.Add(typeof(Repeat));
+        AvailableCommands.Add(typeof(RepeatUntil));
     }
 
     public override void Run()

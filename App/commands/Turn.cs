@@ -1,10 +1,23 @@
 using App.game;
+using App.parsing;
 
 namespace App.commands;
 
-public class Turn(Direction direction) : Command
+public class Turn(Direction direction) : Command, IBuildable<Turn>
 {
     public Direction Direction { get; } = direction;
+
+    public static Turn FromNode(Node node)
+    {
+        node.ExpectArgs(1);
+
+        return node.Args[0].ToLowerInvariant() switch
+        {
+            "left" => new Turn(Direction.Left),
+            "right" => new Turn(Direction.Right),
+            _ => throw new Exception($"Unknown turn direction '{node.Args[0]}'")
+        };
+    }
     
     public override void Execute(GameState gameState, Type programType)
     {

@@ -5,7 +5,7 @@ public record Node(Type ProgramType, string Name, string[] Args, List<Node> Chil
     public static Node Leaf(Type programType, string name, params string[] args) => 
         new(programType, name, args, []);
 
-    public static Node Branch(Type programType,string name, params Node[] children) =>
+    public static Node Branch(Type programType, string name, params Node[] children) =>
         new(programType, name, [], [.. children]);
 
     public void ExpectArgs(int count)
@@ -17,7 +17,7 @@ public record Node(Type ProgramType, string Name, string[] Args, List<Node> Chil
     public void ExpectChildren(int count)
     {
         if (Children.Count != count)
-            throw new Exception($"'{Name}' expects {count} sub-items, got {Args.Length}");
+            throw new Exception($"'{Name}' expects {count} sub-items, got {Children.Count}");
     }
 
     public int IntArg(int index)

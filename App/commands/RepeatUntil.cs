@@ -10,12 +10,19 @@ public class RepeatUntil(Condition condition) : CommandBody, IBuildable<RepeatUn
 
     public static RepeatUntil FromNode(Node node)
     {
-        
+        node.ExpectArgs(0);
+
+        var repeatUntil = new RepeatUntil(ConditionParser.ParseCondition(node.Args));
+
+        foreach (var child in node.Children)
+            repeatUntil.AddChild(CommandFactory.Build(child), node.ProgramType);
+
+        return repeatUntil;
     }
 
     public override void Execute(GameState gameState, Type programType)
     {
-        while (!Condition.Evaluate(gameState))
+        while (Condition.Evaluate(gameState))
             ExecuteBody(gameState, programType);
     }
 
