@@ -1,5 +1,7 @@
 using App.commands;
 using App.game;
+using App.parsing;
+using App.parsing.io;
 
 namespace App.programs;
 
@@ -10,5 +12,18 @@ public class AdvancedProgram : Program
         AvailableCommands.Add(typeof(Move));
         AvailableCommands.Add(typeof(Turn));
         AvailableCommands.Add(typeof(Repeat));
+        AvailableCommands.Add(typeof(RepeatUntil));
+    }
+
+    public override void Run()
+    {
+        foreach (var cmd in Commands)
+            cmd.Execute(GameState, typeof(AdvancedProgram));
+    }
+
+    public override void LoadProgram(string path)
+    {
+        var parser = new TextFileParser();
+        Commands = CommandFactory.BuildAll(parser.Read(typeof(AdvancedProgram), path));
     }
 }
