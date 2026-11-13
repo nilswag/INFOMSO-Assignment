@@ -19,6 +19,9 @@ public abstract class CommandBody : Command
     protected void ExecuteBody(GameState gameState, Type programType)
     {
         foreach (var cmd in Body)
+        {
+            gameState.Trace.Add(cmd.ToString());
             cmd.Execute(gameState, programType);
+        }
     }
 }

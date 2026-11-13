@@ -16,7 +16,10 @@ public class BasicProgram : Program
     public override void Run()
     {
         foreach (var cmd in Commands)
+        {
+            GameState.Trace.Add(cmd.ToString());
             cmd.Execute(GameState, typeof(BasicProgram));
+        }
     }
 
     public override void LoadProgram(string path)

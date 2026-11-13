@@ -20,7 +20,7 @@ public class RepeatUntil(Condition condition) : CommandBody, IBuildable<RepeatUn
 
     public override void Execute(GameState gameState, Type programType)
     {
-        while (Condition.Evaluate(gameState))
+        while (!Condition.Evaluate(gameState))
             ExecuteBody(gameState, programType);
     }
 
