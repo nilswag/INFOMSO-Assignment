@@ -9,7 +9,7 @@ public static class ConditionParser
         if (string.IsNullOrWhiteSpace(condition))
             throw new Exception("Condition cannot be empty");
 
-        return Parse(condition.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+        return Parse(condition.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
     }
 
     public static Node Parse(string[] tokens)
@@ -86,14 +86,12 @@ public static class ConditionParser
             if (index >= tokens.Length || !tokens[index].Equals(")", StringComparison.Ordinal))
                 throw new Exception("Missing closing parenthesis in condition");
 
+            index++;
             return node;
         }
 
         if (token.Equals("obstacleahead", StringComparison.OrdinalIgnoreCase))
-        {
-            index++;
             return Node.Leaf(typeof(Condition), "obstacleahead");
-        }
 
         throw new Exception($"Unexpected token '{token}' in condition");
     }

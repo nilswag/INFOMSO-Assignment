@@ -10,7 +10,8 @@ public static class CommandFactory
         ["move"] = Move.FromNode,
         ["turn"] = Turn.FromNode,
         ["repeat"] = Repeat.FromNode,
-        ["repeatuntil"] = RepeatUntil.FromNode
+        ["repeatuntil"] = RepeatUntil.FromNode,
+        ["if"] = If.FromNode
     };
 
     public static Command Build(Node node) => _factory.Build(node);
