@@ -1,35 +1,54 @@
 using App.commands;
 using App.parsing;
+using App.parsing.io;
 using App.programs;
 
 namespace Tests;
 
-//we use strings here instead of reading a file, so the tests dont depend on a file existing
 public class CommandParserTests
 {
     [Fact]
     public void ParseSimpleCommands()
     {
-        CommandParser parser = new CommandParser();
-        string text = "Move 5\nTurn left\nTurn right";
+        string path = WriteProgram("Move 5\nTurn left\nTurn right");
+        try
+        {
+            TextFileParser parser = new TextFileParser();
 
-        var commands = parser.Parse(text, typeof(BasicProgram));
+            var commands = CommandFactory.BuildAll(parser.Read(typeof(BasicProgram), path));
 
-        string[] expected = { "Move 5", "Turn left", "Turn right" };
-        Assert.Equal(expected, commands.Select(c => c.ToString()));
+            string[] expected = { "Move 5", "Turn left", "Turn right" };
+            Assert.Equal(expected, commands.Select(c => c.ToString()));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
     }
 
     [Fact]
     public void ParseRepeatWithIndentedBody()
     {
-        CommandParser parser = new CommandParser();
-        string text = "Repeat 4 times\n" +
-                      "    Move 10\n" +
-                      "    Turn right";
+        string path = WriteProgram("Repeat 4\n    Move 10\n    Turn right\nend");
+        try
+        {
+            TextFileParser parser = new TextFileParser();
 
-        var commands = parser.Parse(text, typeof(AdvancedProgram));
+            var commands = CommandFactory.BuildAll(parser.Read(typeof(AdvancedProgram), path));
 
-        Repeat repeat = Assert.IsType<Repeat>(Assert.Single(commands));
-        Assert.Equal(2, repeat.Body.Count());
+            Repeat repeat = Assert.IsType<Repeat>(Assert.Single(commands));
+            Assert.Equal(2, repeat.Body.Count);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    private static string WriteProgram(string contents)
+    {
+        string path = Path.GetTempFileName();
+        File.WriteAllText(path, contents);
+        return path;
     }
 }
