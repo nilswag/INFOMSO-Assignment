@@ -1,6 +1,6 @@
 using System.Collections;
 
-namespace App.parsing;
+namespace App.parsing.io;
 
 public class TextFileParser : IProgramIO
 {
@@ -42,7 +42,7 @@ public class TextFileParser : IProgramIO
 
             var children = IsBlock(tokens[0])
                 ? ReadBlock(lines, ref index, true)
-                : new List<Node>();
+                : [];
 
             nodes.Add(new Node(tokens[0].ToLower(), tokens[1..], children));
         }

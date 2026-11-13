@@ -1,6 +1,6 @@
 using App.commands;
 
-namespace App.parsing;
+namespace App.parsing.io;
 
 public interface IProgramIO
 {

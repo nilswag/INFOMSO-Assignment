@@ -5,9 +5,10 @@ namespace App.parsing;
 
 public static class CommandFactory
 {
-    private static Dictionary<string, Func<Node, Command>> _builders = [];
-
-    public static void Register<T>(string name) where T : IBuildable<Command> => _builders[name] = T.FromNode;
+    private static readonly NodeFactory<Command> Factory = new("command")
+    {
+        ["move"] = Move.FromNode
+    }
 
     public static Command Build(Node node) => 
         _builders.TryGetValue(node.Name, out var build) 
