@@ -26,7 +26,7 @@ public class TextFileParser : IProgramIO
 
         while (index < lines.Length)
         {
-            string line = lines[index].Trim();
+            string line = lines[index].Trim().ToLower();
             int lineNumber = index + 1;
             index++;
 
@@ -46,9 +46,6 @@ public class TextFileParser : IProgramIO
 
             nodes.Add(new Node(programType, tokens[0].ToLower(), tokens[1..], children));
         }
-
-        if (isNested)
-            throw new Exception("Missing 'end' before end of file");
 
         return nodes;
     }

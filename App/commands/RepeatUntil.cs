@@ -10,8 +10,6 @@ public class RepeatUntil(Condition condition) : CommandBody, IBuildable<RepeatUn
 
     public static RepeatUntil FromNode(Node node)
     {
-        node.ExpectArgs(0);
-
         var repeatUntil = new RepeatUntil(ConditionParser.ParseCondition(node.Args));
 
         foreach (var child in node.Children)
