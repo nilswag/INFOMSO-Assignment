@@ -1,5 +1,6 @@
 ﻿using App;
 using App.commands;
+using App.game;
 using App.programs;
 
 namespace Tests
@@ -9,9 +10,9 @@ namespace Tests
         [Fact]
         public void BasicProgramDoesNotAcceptRepeat()
         {
-            BasicProgram program = new BasicProgram();
+            BasicProgram program = new BasicProgram(new GameState());
 
-            program.AddCommand(new Repeat(2));
+            Assert.Throws<Exception>(() => program.AddCommand(new Repeat(2)));
 
             Assert.Equal(0, program.GetMetrics().NrCommands);
         }
@@ -19,7 +20,7 @@ namespace Tests
         [Fact]
         public void EmptyProgramHasZeroMetrics()
         {
-            BasicProgram program = new BasicProgram();
+            BasicProgram program = new BasicProgram(new GameState());
 
             ProgramMetrics metrics = program.GetMetrics();
 
@@ -34,7 +35,7 @@ namespace Tests
             Repeat outer = new Repeat(2);
             Repeat inner = new Repeat(3);
 
-            outer.AddChild(inner, programType);
+            Assert.Throws<Exception>(() => outer.AddChild(inner, programType));
 
             Assert.Empty(outer.Body);
         }

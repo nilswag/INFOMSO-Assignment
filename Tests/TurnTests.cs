@@ -1,5 +1,6 @@
 using App;
 using App.commands;
+using App.game;
 using App.programs;
 
 namespace Tests;
@@ -18,12 +19,12 @@ public class TurnTests
     [InlineData(Facing.West, Direction.Left, Facing.South)]
     public void TurnChangesFacing(Facing start, Direction direction, Facing expected)
     {
-        Player player = new Player();
-        player.Facing = start;
+        GameState gameState = new();
+        gameState.Player.Facing = start;
         Turn turn = new Turn(direction);
 
-        turn.Execute(player, typeof(BasicProgram));
+        turn.Execute(gameState, typeof(BasicProgram));
 
-        Assert.Equal(expected, player.Facing);
+        Assert.Equal(expected, gameState.Player.Facing);
     }
 }
