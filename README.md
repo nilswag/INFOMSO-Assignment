@@ -1,9 +1,4 @@
 # Assignment
-
-## Google docs
-[Google Docs (Assignment 2)](https://docs.google.com/document/d/1xJmKWf6LjhdCWltKvpNeTtcyBggJWGtpkXy9xYoUpFg/edit?usp=sharing)  
-[Google Docs (Assignment 3)](https://docs.google.com/document/d/1QyjPm3H4ZKoYrZIkkMnSDG1d_tg1wvuppO8WFb21LMk/edit?usp=sharing)  
-
 ## Class diagram
 
 The project is organized into a few focused areas. To keep the diagram readable, the model is split by responsibility instead of showing one large, tangled hierarchy.
