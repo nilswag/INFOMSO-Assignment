@@ -6,7 +6,9 @@
 
 ## Class diagram
 
-### Programs
+The project is organized into a few focused areas. To keep the diagram readable, the model is split by responsibility instead of showing one large, tangled hierarchy.
+
+### Programs and runtime
 ```mermaid
 ---
 config:
@@ -27,7 +29,8 @@ classDiagram
         # Commands: LinkedList~Command~
         # AvailableCommands: List~Type~
         # GameState: GameState
-        + Run() void
+        + LoadProgram(string path)* void
+        + Run()* void
         + AddCommand(Command command) void
         + ImportCommands(LinkedList~Command~ commands) void
         + GetMetrics() ProgramMetrics
@@ -41,14 +44,15 @@ classDiagram
         + NrCommands: int
         + MaxNesting: int
         + NrRepeats: int
-        - CalculateCommands(IEnumerable~Command~ commands)$ int
-        - CalculateNesting(IEnumerable~Command~ commands)$ int
-        - CalculateRepeats(IEnumerable~Command~ commands)$ int
+        - CalculateCommands(IEnumerable~Command~ commands) int
+        - CalculateNesting(IEnumerable~Command~ commands) int
+        - CalculateRepeats(IEnumerable~Command~ commands) int
     }
 
     class Command
     class GameState
     class IProgramIO { <<Interface>> }
+    class TextFileParser
 
     ProgramFactory ..> BasicProgram
     ProgramFactory ..> AdvancedProgram
@@ -60,8 +64,9 @@ classDiagram
 
     Program ..> ProgramMetrics
     Program ..> IProgramIO
+    Program --> GameState
     Program o-- Command
-    Program o-- GameState
+    TextFileParser ..|> IProgramIO
 ```
 
 ### Commands
@@ -81,87 +86,81 @@ classDiagram
 
     class Command {
         <<Abstract>>
-        + Execute(GameState gameState, Type programType)* void   
+        + Execute(GameState gameState, Type programType)* void
     }
 
     class CommandBody {
         <<Abstract>>
         + Body: LinkedList~Command~
-        # ExecuteBody(GameState gameState, Type programType) void
         + AddChild(Command command, Type programType) void
+        # ExecuteBody(GameState gameState, Type programType) void
     }
 
-    class Move {
-        + Steps: int
-        + Move(int steps)
-    }
+    class Move
+    class Turn
+    class Repeat
+    class RepeatUntil
+    class If
 
-    class Turn {
-        + Direction: Direction
-        + Turn(Direction direction)
-    }
-
-    class Repeat {
-        + NrRepeats: int
-        + Repeat(int nrRepeats)
-    }
-
-    class RepeatUntil {
-        + Condition: Condition
-        + RepeatUntil(Condition condition)
-    }
-
-    class Condition {
-        <<Abstract>>
-        + Evaluate(GameState gameState)* bool
-    }
-
-    class And {
-        + Left: Condition
-        + Right: Condition
-    }
-
-    class Or {
-        + Left: Condition
-        + Right: Condition
-    }
-
-    class Not {
-        + Condition: Condition
-    }
-
-    class ObstacleAhead
-
+    class Condition
     class GameState
 
     CommandBody --|> Command
-    CommandBody ..> GameState
     Command ..> GameState
 
     Move --|> Command
     Turn --|> Command
     Turn --> Direction
+
     Repeat --|> CommandBody
     RepeatUntil --|> CommandBody
+    If --|> CommandBody
 
     RepeatUntil --> Condition
-    And --|> Condition
-    Or --|> Condition
-    ObstacleAhead --|> Condition
-    Not --|> Condition
-    And o-- Condition
-    Or o-- Condition
-    Condition ..> GameState
+    If --> Condition
 ```
 
-### Game
+### Conditions
 ```mermaid
 ---
 config:
   theme: redux-color
   class:
     hideEmptyMembersBox: true
-id: 408148b1-427a-4635-8d70-05085f3523d7
+---
+classDiagram
+    class Condition {
+        <<Abstract>>
+        + Evaluate(GameState gameState)* bool
+    }
+
+    class And
+    class Or
+    class Not
+    class ObstacleAhead
+    class IsFacing
+
+    class GameState
+
+    And --|> Condition
+    Or --|> Condition
+    Not --|> Condition
+    ObstacleAhead --|> Condition
+    IsFacing --|> Condition
+
+    Condition ..> GameState
+    And o-- Condition
+    Or o-- Condition
+    Not o-- Condition
+```
+
+### Game state
+```mermaid
+---
+config:
+  theme: redux-color
+  class:
+    hideEmptyMembersBox: true
 ---
 classDiagram
     class Facing {
@@ -188,7 +187,7 @@ classDiagram
     class Level {
         + Width: int
         + Height: int
-        + Grid: TileType[,]
+        + this[int x, int y] : TileType
     }
 
     class GameState {
@@ -202,26 +201,73 @@ classDiagram
     Level --> TileType
 ```
 
-### IO
+### Parsing and IO
 ```mermaid
 ---
 config:
   theme: redux-color
   class:
     hideEmptyMembersBox: true
-id: b1bc181c-b2d7-43bf-b25c-d3e172f0130c
 ---
 classDiagram
-    class IProgramIO {
-        <<Interface>>
-        + Parse(string path) LinkedList~Command~
-        + Export(LinkedList~Command~ commands) void
+    class Node {
+        + ProgramType: Type
+        + Name: string
+        + Args: string[]
+        + Children: List~Node~
+        + ExpectArgs(int count) void
+        + ExpectChildren(int count) void
+        + IntArg(int index) int
     }
 
-    class TextFileIO
+    class IBuildable~T~ {
+        <<Interface>>
+        + FromNode(Node node) static abstract
+    }
 
+    class NodeFactory~T~ {
+        + this[string name] set
+        + Build(Node node) T
+        + BuildAll(IEnumerable~Node~) List~T~
+    }
+
+    class CommandFactory {
+        <<Static>>
+        + Build(Node node) Command
+        + BuildAll(IEnumerable~Node~) LinkedList~Command~
+    }
+
+    class ConditionFactory {
+        <<Static>>
+        + Build(Node node) Condition
+    }
+
+    class ConditionParser {
+        <<Static>>
+        + Parse(string condition) Node
+        + Parse(string[] tokens) Node
+        + ParseCondition(string condition) Condition
+        + ParseCondition(string[] tokens) Condition
+    }
+
+    class IProgramIO {
+        <<Interface>>
+        + Read(Type programType, string path) List~Node~
+        + Write(Type programType, string path, List~Node~ nodes) void
+    }
+
+    class TextFileParser
     class Command
+    class Condition
 
-    TextFileIO ..|> IProgramIO
-    IProgramIO ..> Command
+    NodeFactory~T~ --> Node
+    CommandFactory ..> Node
+    CommandFactory ..> Command
+    ConditionFactory ..> Node
+    ConditionFactory ..> Condition
+    ConditionParser ..> Node
+    ConditionParser ..> Condition
+    TextFileParser ..|> IProgramIO
+    TextFileParser ..> Node
+    IBuildable~T~ ..> Node
 ```
