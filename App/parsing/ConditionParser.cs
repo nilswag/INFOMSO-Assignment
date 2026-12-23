@@ -93,6 +93,9 @@ public static class ConditionParser
         if (token.Equals("obstacleahead", StringComparison.OrdinalIgnoreCase))
             return Node.Leaf(typeof(Condition), "obstacleahead");
 
+        if (token.Equals("isfacing", StringComparison.OrdinalIgnoreCase))
+            return Node.Leaf(typeof(Condition), "isfacing");
+
         throw new Exception($"Unexpected token '{token}' in condition");
     }
 }
