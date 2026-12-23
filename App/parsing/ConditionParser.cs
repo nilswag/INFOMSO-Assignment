@@ -86,6 +86,7 @@ public static class ConditionParser
 
         if (token.Equals("(", StringComparison.Ordinal))
         {
+            // Parse parentheses recursively
             var node = ParseOr(tokens, ref index);
 
             if (index >= tokens.Length || !tokens[index].Equals(")", StringComparison.Ordinal))

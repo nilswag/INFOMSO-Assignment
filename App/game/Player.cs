@@ -12,6 +12,7 @@ public class Player
     /// <summary>Moves the player in the facing direction and records the destination</summary>
     public void Move(int steps)
     {
+        // Convert facing to offset
         int xa = 0, ya = 0;
         switch (Facing)
         {

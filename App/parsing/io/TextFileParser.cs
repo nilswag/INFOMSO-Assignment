@@ -42,6 +42,7 @@ public class TextFileParser : IProgramIO
                 return nodes;
             }
 
+            // Nested blocks read their own body
             var children = IsBlock(tokens[0])
                 ? ReadBlock(programType, lines, ref index, true)
                 : [];

@@ -21,7 +21,7 @@ public class Repeat(int nrRepeats) : CommandBody, IBuildable<Repeat>
 
     public override void Execute(GameState gameState, Type programType)
     {
-        // Execute the complete body once for each configured repeat
+        // Run the body once per repeat
         for (var i = 0; i < NrRepeats; i++)
             ExecuteBody(gameState, programType);
     }
