@@ -7,6 +7,7 @@ public class Repeat(int nrRepeats) : CommandBody, IBuildable<Repeat>
 {
     public int NrRepeats { get; } = nrRepeats;
 
+    /// <summary>Creates a repeat command and builds its child command body</summary>
     public static Repeat FromNode(Node node)
     {
         node.ExpectArgs(1);
@@ -20,6 +21,7 @@ public class Repeat(int nrRepeats) : CommandBody, IBuildable<Repeat>
 
     public override void Execute(GameState gameState, Type programType)
     {
+        // Execute the complete body once for each configured repeat
         for (var i = 0; i < NrRepeats; i++)
             ExecuteBody(gameState, programType);
     }

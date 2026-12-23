@@ -3,7 +3,7 @@ using App.parsing;
 
 namespace App.commands.conditions;
 
-// Waar als de speler in de opgegeven richting kijkt.
+// True when the player faces the requested direction
 public class IsFacing(Facing facing) : Condition, IBuildable<IsFacing>
 {
     public Facing Facing { get; } = facing;

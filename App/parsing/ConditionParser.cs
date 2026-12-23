@@ -4,6 +4,7 @@ namespace App.parsing;
 
 public static class ConditionParser
 {
+    /// <summary>Parses condition text into a token based syntax tree</summary>
     public static Node Parse(string condition)
     {
         if (string.IsNullOrWhiteSpace(condition))
@@ -12,6 +13,7 @@ public static class ConditionParser
         return Parse(condition.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
     }
 
+    /// <summary>Builds the syntax tree with NOT then AND then OR precedence</summary>
     public static Node Parse(string[] tokens)
     {
         if (tokens.Length == 0)
@@ -34,6 +36,7 @@ public static class ConditionParser
 
     private static Node ParseOr(string[] tokens, ref int index)
     {
+        // OR is lowest precedence
         var left = ParseAnd(tokens, ref index);
 
         while (index < tokens.Length && tokens[index].Equals("or", StringComparison.OrdinalIgnoreCase))
@@ -48,6 +51,7 @@ public static class ConditionParser
 
     private static Node ParseAnd(string[] tokens, ref int index)
     {
+        // AND binds before OR
         var left = ParseNot(tokens, ref index);
 
         while (index < tokens.Length && tokens[index].Equals("and", StringComparison.OrdinalIgnoreCase))
@@ -62,6 +66,7 @@ public static class ConditionParser
 
     private static Node ParseNot(string[] tokens, ref int index)
     {
+        // NOT consumes one condition
         if (index < tokens.Length && tokens[index].Equals("not", StringComparison.OrdinalIgnoreCase))
         {
             index++;

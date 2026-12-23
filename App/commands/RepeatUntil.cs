@@ -8,6 +8,7 @@ public class RepeatUntil(Condition condition) : CommandBody, IBuildable<RepeatUn
 {
     public Condition Condition { get; } = condition;
 
+    /// <summary>Creates a repeat-until command and builds its child command body</summary>
     public static RepeatUntil FromNode(Node node)
     {
         var repeatUntil = new RepeatUntil(ConditionParser.ParseCondition(node.Args));
@@ -20,6 +21,7 @@ public class RepeatUntil(Condition condition) : CommandBody, IBuildable<RepeatUn
 
     public override void Execute(GameState gameState, Type programType)
     {
+        // Keep executing the body until the condition becomes true
         while (!Condition.Evaluate(gameState))
             ExecuteBody(gameState, programType);
     }

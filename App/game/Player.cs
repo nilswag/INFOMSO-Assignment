@@ -9,6 +9,7 @@ public class Player
     private readonly List<(int X, int Y)> _path = [(0, 0)];
     public IReadOnlyList<(int X, int Y)> Path => _path;
 
+    /// <summary>Moves the player in the facing direction and records the destination</summary>
     public void Move(int steps)
     {
         int xa = 0, ya = 0;

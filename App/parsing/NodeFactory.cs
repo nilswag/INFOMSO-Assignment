@@ -9,6 +9,7 @@ public class NodeFactory<T>(string type)
         set => _builders[name] = value;
     }
 
+    // Resolve a registered builder or report an unknown node
     public T Build(Node node) => 
         _builders.TryGetValue(node.Name, out var build) 
             ? build(node)

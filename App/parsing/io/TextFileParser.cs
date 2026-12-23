@@ -10,6 +10,7 @@ public class TextFileParser : IProgramIO
 
     private static bool IsBlock(string name) => BlockNames.Contains(name);
 
+    /// <summary>Reads a program file and converts command blocks into nodes</summary>
     public List<Node> Read(Type programType, string path)
     {
         if (!File.Exists(path))
@@ -22,6 +23,7 @@ public class TextFileParser : IProgramIO
 
     private static List<Node> ReadBlock(Type programType, string[] lines, ref int index, bool isNested)
     {
+        // Recursively read blocks until the matching end line
         var nodes = new List<Node>();
 
         while (index < lines.Length)

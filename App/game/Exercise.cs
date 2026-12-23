@@ -7,6 +7,7 @@ public class Exercise(string name, Level level, IReadOnlyList<(int, int)> path, 
     public IReadOnlyList<(int, int)> Path { get; } = path;
     public (int, int) Goal { get; } = goal;
 
+    /// <summary>Loads level data and derives the path and goal from a text map</summary>
     public static Exercise FromFile(string file)
     {
         string[] rows = [.. File.ReadAllLines(file).Where(r => r.Length > 0)];

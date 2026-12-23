@@ -2,6 +2,7 @@ using App.commands;
 
 namespace App.programs;
 
+/// <summary>Calculates command statistics for a program</summary>
 public class ProgramMetrics(IEnumerable<Command> commands)
 {
     public int NrCommands { get; } = CalculateCommands(commands);
@@ -10,6 +11,7 @@ public class ProgramMetrics(IEnumerable<Command> commands)
 
     private static int CalculateCommands(IEnumerable<Command> commands)
     {
+        // Include nested command bodies in the total
         var count = 0;
 
         foreach (var command in commands)
@@ -25,6 +27,7 @@ public class ProgramMetrics(IEnumerable<Command> commands)
 
     private static int CalculateNesting(IEnumerable<Command> commands)
     {
+        // Maximum nesting is the deepest body chain
         var count = 0;
 
         foreach (var command in commands)
@@ -38,6 +41,7 @@ public class ProgramMetrics(IEnumerable<Command> commands)
 
     private static int CalculateRepeats(IEnumerable<Command> commands)
     {
+        // Search nested bodies as well as top-level repeats
         var count = 0;
 
         foreach (var command in commands)

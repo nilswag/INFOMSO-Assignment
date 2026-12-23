@@ -5,6 +5,7 @@ namespace App.commands.conditions;
 
 public class ObstacleAhead : Condition, IBuildable<ObstacleAhead>
 {
+    /// <summary>Creates the condition from its parsed node</summary>
     public static ObstacleAhead FromNode(Node node)
     {
         node.ExpectArgs(0);
@@ -12,8 +13,10 @@ public class ObstacleAhead : Condition, IBuildable<ObstacleAhead>
         return new();
     }
 
+    /// <summary>Checks whether the tile ahead or the level boundary blocks the player</summary>
     public override bool Evaluate(GameState gameState)
     {
+        // Translate facing into the adjacent tile offsets
         var player = gameState.Player;
         int xa = 0, ya = 0;
         switch (player.Facing)

@@ -8,6 +8,7 @@ public class If(Condition condition) : CommandBody, IBuildable<If>
 {
     public Condition Condition { get; } = condition;
 
+    /// <summary>Creates a conditional command and builds its child command body</summary>
     public static If FromNode(Node node)
     {
         var ifCommand = new If(ConditionParser.ParseCondition(node.Args));
@@ -20,6 +21,7 @@ public class If(Condition condition) : CommandBody, IBuildable<If>
 
     public override void Execute(GameState gameState, Type programType)
     {
+        // Execute the body only when the condition is true
         if (Condition.Evaluate(gameState))
             ExecuteBody(gameState, programType);
     }
