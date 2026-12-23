@@ -29,4 +29,9 @@ public class Exercise(string name, Level level, IReadOnlyList<(int, int)> path, 
             goal
         );
     }
+
+    public bool IsOnPath(int x, int y)
+    {
+        return Path.Contains((x, y));
+    }
 }
