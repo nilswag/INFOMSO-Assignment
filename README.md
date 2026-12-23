@@ -231,7 +231,7 @@ classDiagram
     Exercise *-- Level
 ```
 
-### Parsing and IO
+### Parsing
 
 ```mermaid
 ---
@@ -283,13 +283,6 @@ classDiagram
         + ParseCondition(string[] tokens) Condition
     }
 
-    class IProgramIO {
-        <<Interface>>
-        + Read(Type programType, string path) List~Node~
-        + Write(Type programType, string path, List~Node~ nodes) void
-    }
-
-    class TextFileParser
     class Command
     class Condition
 
@@ -300,7 +293,35 @@ classDiagram
     ConditionFactory ..> Condition
     ConditionParser ..> Node
     ConditionParser ..> Condition
+    IBuildable~T~ ..> Node
+```
+
+### IO
+
+```mermaid
+---
+config:
+  theme: redux-color
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    class Node {
+        + ProgramType: Type
+        + Name: string
+        + Args: string[]
+        + Children: List~Node~
+    }
+
+    class IProgramIO {
+        <<Interface>>
+        + Read(Type programType, string path) List~Node~
+        + Write(Type programType, string path, List~Node~ nodes) void
+    }
+
+    class TextFileParser
+
     TextFileParser ..|> IProgramIO
     TextFileParser ..> Node
-    IBuildable~T~ ..> Node
+    IProgramIO ..> Node
 ```
